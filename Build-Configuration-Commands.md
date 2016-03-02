@@ -11,8 +11,7 @@ Creates a new Build Configuration. There must already be a Project and Environme
 - SCM Repository URL (-surl, --scm-repo-url): URL to the SCM for the code backing the Build Configuration
 - Source Revision (-srev, --scm-revision): Revision / tag / SHA to be used for the Build from SCM Repository URL
 - Build Script (-bs, --build-script): Script / Commands to be executed during the build process for this Build Configuration.
-#####Return#####
-A JSON payload representing the created BuildConfiguration. 
+
 ```
 [[thauser] [14:43:22] ~]$pnc create-build-configuration 'test_build_configuration' 1 1 -d 'description here' -surl https://github.com/thauser/pnc-cli -srev '1.0.0' -bs 'mvn clean install'
 {'build_script': 'mvn clean install',
@@ -136,8 +135,7 @@ This command requires one of the following:
 - SCM repository URL (-surl, --scm-url): New SCM URL for the sources of the Build Configuration
 - SCM Revision (-srev / --scm-revision): New SCM revision for the Build Configuration
 - Build Script (-bs / --build-script): New build script for the Build Configuration
-#####Return#####
-0 upon success, non-zero upon error.
+
 
 ```
 [[thauser] [14:58:14] ~]$pnc update-build-configuration -i 8 -surl http://google.com -srev 123487 -bs 'make' -p 2
