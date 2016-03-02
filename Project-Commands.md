@@ -24,13 +24,13 @@ Create a new Product in PNC.
 ###update-product###
 Update an existing product with new values for the given fields.
 #####Required Parameters#####
-Product id: ID of the product to modify
+- Product id: ID of the product to modify
 
 #####Optional Parameters#####
-Description (-d / --description): New description.
-Abbreviation (-a / --abbreviation): New abbreviation.
-Product code (-p / --product-code): New product code.
-PGM System Name (-sn / --pgm-system-name): New PGM system name.
+- Description (-d / --description): New description.
+- Abbreviation (-a / --abbreviation): New abbreviation.
+- Product code (-p / --product-code): New product code.
+- PGM System Name (-sn / --pgm-system-name): New PGM system name.
 
 
 ###get-product###
