@@ -54,8 +54,8 @@ This command requires one of the following:
 Lists all products in this PNC instance.
 
 #####Optional Parameters#####
-- Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
-- Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
+- Page size (-p / --page-size): The maximum amount of Products that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Products
 - Query (-q): RSQL query to filter returned results 
 
 ```
