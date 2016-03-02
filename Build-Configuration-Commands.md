@@ -293,11 +293,232 @@ Using query:
 ```
 
 ###list-build-configurations-for-product###
+Lists all Build Configurations associated with all of a given product's versions. 
+#####Required Parameters#####
+This command requires one of the following:
+- Product ID (-i / --id): Product ID to list Build Configurations of.
+- Product Name (-n / --name): Product name to list Build Configurations of.
+#####Optional Parameters#####
+- Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
+- Query (-q): RSQL query to filter returned results
+```
+[[thauser] [15:20:44] ~]$pnc list-build-configurations-for-product -i 1
+{'build_script': 'make',
+ 'build_status': 'UNKNOWN',
+ 'creation_time': '2016-03-02',
+ 'dependency_ids': [],
+ 'description': 'description here',
+ 'environment': {'build_type': 'JAVA',
+                 'description': None,
+                 'id': 1,
+                 'image_id': None,
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1'},
+ 'id': 8,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-03-02',
+ 'name': 'test_build_configuration',
+ 'product_version_ids': [1],
+ 'project': {'configuration_ids': [2, 8],
+             'description': 'JBoss Modules Project',
+             'id': 2,
+             'issue_tracker_url': 'https://issues.jboss.org/browse/MODULES',
+             'license_id': None,
+             'name': 'JBoss Modules',
+             'project_url': 'https://github.com/jboss-modules/jboss-modules'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/thauser/pnc-cli',
+ 'scm_revision': '123487'}
+```
 ###list-build-configurations-for-product-version###
+Lists all Build Configurations associated with a given product version.
+#####Required Parameters#####
+- Product ID: Product ID containing the Product Version to list Build Configurations of.
+- Product Version ID: Product Version ID to list Build Configurations of.
+#####Optional Parameters#####
+- Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
+- Query (-q): RSQL query to filter returned results
+```
+[[thauser] [15:22:39] ~]$pnc list-build-configurations-for-product-version 1 1
+{'build_script': 'make',
+ 'build_status': 'UNKNOWN',
+ 'creation_time': '2016-03-02',
+ 'dependency_ids': [],
+ 'description': 'description here',
+ 'environment': {'build_type': 'JAVA',
+                 'description': None,
+                 'id': 1,
+                 'image_id': None,
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1'},
+ 'id': 8,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-03-02',
+ 'name': 'test_build_configuration',
+ 'product_version_ids': [1],
+ 'project': {'configuration_ids': [2, 8],
+             'description': 'JBoss Modules Project',
+             'id': 2,
+             'issue_tracker_url': 'https://issues.jboss.org/browse/MODULES',
+             'license_id': None,
+             'name': 'JBoss Modules',
+             'project_url': 'https://github.com/jboss-modules/jboss-modules'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/thauser/pnc-cli',
+ 'scm_revision': '123487'}
+```
 ###list-build-configurations-for-project###
-###list-build-configurations-for-set###
- 
+Lists all Build Configurations associated with a given project.
+#####Required Parameters#####
+This command requires one of the following:
+- Project ID (-i / --id): ID of the Project to list Build Configurations of.
+- Project name (-n / --name): Name of the Project to list Build Configurations of.
+#####Optional Parameters#####
+- Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
+- Query (-q): RSQL query to filter returned results
 
+```
+[[thauser] [15:24:48] ~]$pnc list-build-configurations-for-project -i 1
+{'build_script': 'mvn clean deploy -DskipTests=true',
+ 'build_status': None,
+ 'creation_time': '2016-03-02',
+ 'dependency_ids': [],
+ 'description': 'Test build config for project newcastle',
+ 'environment': {'build_type': 'JAVA',
+                 'description': None,
+                 'id': 1,
+                 'image_id': None,
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1'},
+ 'id': 1,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-03-02',
+ 'name': 'pnc-1.0.0.DR1',
+ 'product_version_ids': [],
+ 'project': {'configuration_ids': [1],
+             'description': 'Example Project for Newcastle Demo',
+             'id': 1,
+             'issue_tracker_url': None,
+             'license_id': None,
+             'name': 'Project Newcastle Demo Project 1',
+             'project_url': 'https://github.com/project-ncl/pnc'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/project-ncl/pnc.git',
+ 'scm_revision': '*/v0.2'}
+```
+###list-build-configurations-for-set###
+List all Build Configurations that are members of the given Build Configuration Set.
+#####Required Parameter#####
+This command requires one of the following:
+- Build configuration set ID (-i / --id): ID of the Build Configuration Set to list member Build Configurations of.
+- Build configuration set name (-n / --name): Name of the Build Configuration Set to list member Build Configurations of.
+#####Optional Parameters#####
+- Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
+- Query (-q): RSQL query to filter returned results 
+
+```
+[[thauser] [16:15:38] ~]$pnc list-build-configurations-for-set -i 1
+{'build_script': 'mvn clean deploy -DskipTests=true',
+ 'build_status': None,
+ 'creation_time': '2016-03-02',
+ 'dependency_ids': [],
+ 'description': 'Test build config for project newcastle',
+ 'environment': {'build_type': 'JAVA',
+                 'description': None,
+                 'id': 1,
+                 'image_id': None,
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1'},
+ 'id': 1,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-03-02',
+ 'name': 'pnc-1.0.0.DR1',
+ 'product_version_ids': [],
+ 'project': {'configuration_ids': [1],
+             'description': 'Example Project for Newcastle Demo',
+             'id': 1,
+             'issue_tracker_url': None,
+             'license_id': None,
+             'name': 'Project Newcastle Demo Project 1',
+             'project_url': 'https://github.com/project-ncl/pnc'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/project-ncl/pnc.git',
+ 'scm_revision': '*/v0.2'}
+{'build_script': 'mvn clean deploy -DskipTests=true',
+ 'build_status': None,
+ 'creation_time': '2016-03-02',
+ 'dependency_ids': [],
+ 'description': 'Test config for JBoss modules build master branch.',
+ 'environment': {'build_type': 'JAVA',
+                 'description': None,
+                 'id': 1,
+                 'image_id': None,
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1'},
+ 'id': 2,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-03-02',
+ 'name': 'jboss-modules-1.5.0',
+ 'product_version_ids': [],
+ 'project': {'configuration_ids': [2, 8],
+             'description': 'JBoss Modules Project',
+             'id': 2,
+             'issue_tracker_url': 'https://issues.jboss.org/browse/MODULES',
+             'license_id': None,
+             'name': 'JBoss Modules',
+             'project_url': 'https://github.com/jboss-modules/jboss-modules'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/jboss-modules/jboss-modules.git',
+ 'scm_revision': '9e7115771a791feaa5be23b1255416197f2cda38'}
+{'build_script': 'mvn clean deploy -DskipTests=true',
+ 'build_status': None,
+ 'creation_time': '2016-03-02',
+ 'dependency_ids': [2],
+ 'description': 'Test build for jboss java servlet api',
+ 'environment': {'build_type': 'JAVA',
+                 'description': None,
+                 'id': 1,
+                 'image_id': None,
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1'},
+ 'id': 3,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-03-02',
+ 'name': 'jboss-servlet-spec-api-1.0.1',
+ 'product_version_ids': [],
+ 'project': {'configuration_ids': [3],
+             'description': 'JavaEE Servlet Spec API',
+             'id': 3,
+             'issue_tracker_url': 'https://issues.jboss.org/browse/JBEE',
+             'license_id': None,
+             'name': 'JBoss JavaEE Servlet Spec API',
+             'project_url': 'https://github.com/jboss/jboss-servlet-api_spec'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/jboss/jboss-servlet-api_spec.git',
+ 'scm_revision': None}
+```
 
 
 
