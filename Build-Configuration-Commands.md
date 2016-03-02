@@ -47,6 +47,7 @@ A JSON payload representing the created BuildConfiguration.
 ```
 ###get-build-configuration###
 Retrieves a JSON array of a given build configuration. 
+
 #####Required Parameters#####
 This command requires one of the following (but not both):
 - Build Configuration ID (-i / --id): ID for the Build Configuration to retrieve
@@ -122,6 +123,7 @@ Using Name:
 
 ###update-build-configuration###
 Updates an existing Build Configuration with the contents of new fields. An existing Build Configuration is required.
+
 #####Required Parameters#####
 This command requires one of the following:
  - Build Configuration ID (-i / --id): ID of the Build Configuration to modify
@@ -172,6 +174,7 @@ This command requires one of the following:
 ```
 ###delete-build-configuration###
 Removes a Build Configuration from PNC.
+
 #####Required Parameters#####
 This command requires one of the following:
 - Build Configuration ID (-i / --id): ID for the Build Configuration to delete.
@@ -190,6 +193,7 @@ HTTP response body: {"content":null}
 ```
 ###list-build-configurations###
 Lists all Build Configurations that exist in the PNC instance. 
+
 #####Optional Parameters#####
 - Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
 - Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
@@ -298,6 +302,7 @@ Lists all Build Configurations associated with all of a given product's versions
 This command requires one of the following:
 - Product ID (-i / --id): Product ID to list Build Configurations of.
 - Product Name (-n / --name): Product name to list Build Configurations of.
+
 #####Optional Parameters#####
 - Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
 - Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
@@ -339,6 +344,7 @@ Lists all Build Configurations associated with a given product version.
 #####Required Parameters#####
 - Product ID: Product ID containing the Product Version to list Build Configurations of.
 - Product Version ID: Product Version ID to list Build Configurations of.
+
 #####Optional Parameters#####
 - Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
 - Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
@@ -381,6 +387,7 @@ Lists all Build Configurations associated with a given project.
 This command requires one of the following:
 - Project ID (-i / --id): ID of the Project to list Build Configurations of.
 - Project name (-n / --name): Name of the Project to list Build Configurations of.
+
 #####Optional Parameters#####
 - Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
 - Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
@@ -424,6 +431,7 @@ List all Build Configurations that are members of the given Build Configuration 
 This command requires one of the following:
 - Build configuration set ID (-i / --id): ID of the Build Configuration Set to list member Build Configurations of.
 - Build configuration set name (-n / --name): Name of the Build Configuration Set to list member Build Configurations of.
+
 #####Optional Parameters#####
 - Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
 - Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
