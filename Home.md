@@ -3,7 +3,7 @@ Hello! PNC-CLI is a wrapper around Project Newcastle's REST api, with a focus on
 ```
 pnc <command> -h
 ```
-where <command> is any command appearing in the list of commands from 
+where \<command\> is any command appearing in the list of commands from 
 ``` 
 pnc -h
 ```
