@@ -1,4 +1,44 @@
 Below is a list of commands pertaining to Build Configurations on PNC. In general, required parameters are positional, while optional parameters are specified using a flag. 
+###add-dependency###
+Adds a Build Configuration as a dependency on another Build Configuration. Two distinct Build Configurations are required.
+
+#####Required Parameters#####
+This command requires one of the following (but not both):
+- ID: ID of the Build Configuration to add a dependency to.
+- Name: Name of the Build Configuration to add a dependency to.
+
+This command also requires one of the following:
+- Dependency ID (-di / --dependency-id): ID of the Build Configuration that should be a dependency.
+- Dependency Name (-dn / --dependency-name): Name of the Build Configuration that should be a dependency.
+
+```
+[[thauser] [14:42:14] dv-installer (master)]$pnc add-dependency -i 5 -di 4
+[[thauser] [14:42:06] dv-installer (master)]$pnc get-build-configuration -i 5
+{...
+ 'dependency_ids': [4],
+...
+}
+
+```
+
+###remove-dependency###
+Removes a Build Configuration as a dependency from another Build Configuration. A Build Configuration with a dependency declared is required.
+#####Required Parameters#####
+This command requires one of the following (but not both):
+- ID: ID of the Build Configuration to remove a dependency from 
+- Name: Name of the Build Configuration to remove a dependency from.
+
+This command also requires one of the following:
+- Dependency ID (-di / --dependency-id): ID of the Build Configuration that should be removed as dependency.
+- Dependency Name (-dn / --dependency-name): Name of the Build Configuration that should be removed as a dependency.
+
+```
+[[thauser] [14:43:39] dv-installer (master)]$pnc get-build-configuration -i 5 | grep dependency_ids
+{...
+ 'dependency_ids': [],
+...}
+```
+
 ###create-build-configuration###
 Creates a new Build Configuration. There must already be a Project and Environment defined in order to create a new Build Configuration.
 #####Required Parameters#####
