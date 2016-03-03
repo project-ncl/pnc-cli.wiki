@@ -1,1 +1,11 @@
+#Introduction#
+Hello! PNC-CLI is a wrapper around Project Newcastle's REST api, with a focus on scriptability. In general, command formats can be discovered by running 
+```
+pnc <command> -h
+```
+where <command> is any command appearing in the list of commands from 
+``` 
+pnc -h
+```
+This wiki serves as a reference for all of the commands in more detail than is available in pnc-cli itself. Eventually there will be links to all sections below.
 #Table of Contents#
