@@ -83,6 +83,9 @@ This command requires one of the following (but not both):
 List all Projects in this instance of PNC.
 
 #####Optional Parameters#####
+- Page size (-p / --page-size): The maximum amount of Projects that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Projects
+- Query (-q): RSQL query to filter returned results
 
 ```
 [[thauser] [15:34:48] dv-installer (master)]$pnc list-projects
