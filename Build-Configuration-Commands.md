@@ -16,8 +16,7 @@ This command also requires one of the following:
 [[thauser] [14:42:06] dv-installer (master)]$pnc get-build-configuration -i 5
 {...
  'dependency_ids': [4],
-...
-}
+...}
 
 ```
 
@@ -33,7 +32,8 @@ This command also requires one of the following:
 - Dependency Name (-dn / --dependency-name): Name of the Build Configuration that should be removed as a dependency.
 
 ```
-[[thauser] [14:43:39] dv-installer (master)]$pnc get-build-configuration -i 5 | grep dependency_ids
+[[thauser] [14:43:28] dv-installer (master)]$pnc remove-dependency -i 5 -di 4
+[[thauser] [14:43:39] dv-installer (master)]$pnc get-build-configuration -i 5
 {...
  'dependency_ids': [],
 ...}
