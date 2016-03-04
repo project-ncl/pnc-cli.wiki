@@ -12,8 +12,8 @@ This command also requires one of the following:
 - Dependency Name (-dn / --dependency-name): Name of the Build Configuration that should be a dependency.
 
 ```
-[[thauser] [14:42:14] dv-installer (master)]$pnc add-dependency -i 5 -di 4
-[[thauser] [14:42:06] dv-installer (master)]$pnc get-build-configuration -i 5
+[[thauser] [14:42:14] ~]$pnc add-dependency -i 5 -di 4
+[[thauser] [14:42:06] ~]$pnc get-build-configuration -i 5
 {...
  'dependency_ids': [4],
 ...}
@@ -32,11 +32,57 @@ This command also requires one of the following:
 - Dependency Name (-dn / --dependency-name): Name of the Build Configuration that should be removed as a dependency.
 
 ```
-[[thauser] [14:43:28] dv-installer (master)]$pnc remove-dependency -i 5 -di 4
-[[thauser] [14:43:39] dv-installer (master)]$pnc get-build-configuration -i 5
+[[thauser] [14:43:28] ~]$pnc remove-dependency -i 5 -di 4
+[[thauser] [14:43:39] ~]$pnc get-build-configuration -i 5
 {...
  'dependency_ids': [],
 ...}
+```
+
+###list-dependencies###
+List all BuildConfigurations that are a dependency of the given BuildConfiguration.
+
+#####Required Parameters#####
+This command requires one of the following (but not both):
+- BuildConfiguration ID (-i / --id): ID of the BuildConfiguration to list dependencies of.
+- BuildConfiguration name (-n / --name): Name of the BuildConfiguration to list dependencies of.
+
+#####Optional Parameters#####
+- Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
+- Query (-q): RSQL query to filter returned results
+
+```
+[[thauser] [16:18:51] ~]$pnc list-dependencies -i 3
+{'build_script': 'mvn clean deploy -DskipTests=true',
+ 'build_status': None,
+ 'creation_time': '2016-03-04',
+ 'dependency_ids': [],
+ 'description': 'Test config for JBoss modules build master branch.',
+ 'environment': {'build_type': 'JAVA',
+                 'description': None,
+                 'id': 1,
+                 'image_id': None,
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1'},
+ 'id': 2,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-03-04',
+ 'name': 'jboss-modules-1.5.0',
+ 'product_version_ids': [],
+ 'project': {'configuration_ids': [2],
+             'description': 'JBoss Modules Project',
+             'id': 2,
+             'issue_tracker_url': 'https://issues.jboss.org/browse/MODULES',
+             'license_id': None,
+             'name': 'JBoss Modules',
+             'project_url': 'https://github.com/jboss-modules/jboss-modules'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/jboss-modules/jboss-modules.git',
+ 'scm_revision': '9e7115771a791feaa5be23b1255416197f2cda38'}
 ```
 
 ###create-build-configuration###
