@@ -4,14 +4,14 @@
 Create a new ProductVersion.
 
 #####Required Parameters#####
-Product ID: ID of the Product this ProductVersion should be associated with.
+- Product ID: ID of the Product this ProductVersion should be associated with.
 Version: The version this ProductVersion denotes.
 
 #####Optional Parameters#####
-Current Product Milestone ID (-cm / --current-product-milestone-id): ID of the ProductMilestone that should be marked as the current one.
-Product Releases (-pr / --product-releases): Space separated list of ProductRelease IDs that should be associated with this ProductVersion.
-Product Milestones (-pm / --product-milestones): Space separated list of ProductMilestones IDs that should be associated with this ProductVersion.
-Build Configuration Set IDs (-bc / --build-configuration-set-ids): Space separated list of BuildConfigurationSet IDs that should be associated with this ProductVersion.
+- Current Product Milestone ID (-cm / --current-product-milestone-id): ID of the ProductMilestone that should be marked as the current one.
+- Product Releases (-pr / --product-releases): Space separated list of ProductRelease IDs that should be associated with this ProductVersion.
+- Product Milestones (-pm / --product-milestones): Space separated list of ProductMilestones IDs that should be associated with this ProductVersion.
+- Build Configuration Set IDs (-bc / --build-configuration-set-ids): Space separated list of BuildConfigurationSet IDs that should be associated with this ProductVersion.
 
 ```
 [[thauser] [17:04:37] ~]$pnc create-product-version 1 2.9
@@ -30,7 +30,7 @@ Build Configuration Set IDs (-bc / --build-configuration-set-ids): Space separat
 Get a JSON payload of the given ProductVersion.
 
 #####Required Parameters#####
-ProductVersion ID: ID of the ProductVersion to retrieve.
+- ProductVersion ID: ID of the ProductVersion to retrieve.
 
 ```
 [[thauser] [17:00:23] ~]$pnc get-product-version 1
@@ -130,15 +130,15 @@ List all ProductVersions.
 Update an existing ProductVersion with new field values.
 
 #####Required Parameters#####
-ProductVersion ID: ID of the ProductVersion to modify.
+- Product Version ID: ID of the ProductVersion to modify.
 
 #####Optional Parameters#####
-Product ID (-pid / --product-id): ID of the Product with which this ProductVersion is associated.
-Version (-v / --version): Version denoted by this ProductVersion.
-Current Product Milestone ID (-cm / --current-product-milestone-id): ID of the ProductMilestone that should be marked as the current one.
-Product Releases (-pr / --product-releases): Space separated list of ProductRelease IDs that should be associated with this ProductVersion.
-Product Milestones (-pm / --product-milestones): Space separated list of ProductMilestones IDs that should be associated with this ProductVersion.
-Build Configuration Set IDs (-bc / --build-configuration-set-ids): Space separated list of BuildConfigurationSet IDs that should be associated with this ProductVersion.
+- Product ID (-pid / --product-id): ID of the Product with which this ProductVersion is associated.
+- Version (-v / --version): Version denoted by this ProductVersion.
+- Current Product Milestone ID (-cm / --current-product-milestone-id): ID of the ProductMilestone that should be marked as the current one.
+- Product Releases (-pr / --product-releases): Space separated list of ProductRelease IDs that should be associated with this ProductVersion.
+- Product Milestones (-pm / --product-milestones): Space separated list of ProductMilestones IDs that should be associated with this ProductVersion.
+- Build Configuration Set IDs (-bc / --build-configuration-set-ids): Space separated list of BuildConfigurationSet IDs that should be associated with this ProductVersion.
 
 ```
 [[thauser] [17:07:48] ~]$pnc update-product-version 3 -v 3.8
