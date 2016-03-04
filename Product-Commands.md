@@ -75,3 +75,48 @@ Lists all products in this PNC instance.
  'product_code': 'tpp',
  'product_version_ids': []}
 ```
+
+###list-versions-for-product###
+List all ProductVersions for the given Product
+
+#####Required Parameters#####
+This command requires one of the following (but not both):
+- Product ID: ID of the Product to list ProductVersions of.
+- Product name: Name of the Product to list ProductVersions of.
+
+#####Optional Parameters#####
+TODO no working in code atm.
+
+```
+[[thauser] [16:31:48] ~]$pnc list-versions-for-product -i 1
+{'build_configuration_sets': [{'build_configuration_ids': [4],
+                               'id': 2,
+                               'name': 'Fabric Build Group',
+                               'product_version_id': 1},
+                              {'build_configuration_ids': [1, 2, 3],
+                               'id': 1,
+                               'name': 'Example Build Group 1',
+                               'product_version_id': 1}],
+ 'build_configurations': [],
+ 'current_product_milestone_id': 1,
+ 'id': 1,
+ 'product_id': 1,
+ 'product_milestones': [{'distributed_build_record_set_id': 1,
+                         'download_url': None,
+                         'end_date': None,
+                         'id': 1,
+                         'performed_build_record_set_id': 2,
+                         'planned_end_date': None,
+                         'product_release_id': 1,
+                         'product_version_id': 1,
+                         'starting_date': None,
+                         'version': '1.0.0.Build1'}],
+ 'product_releases': [{'download_url': None,
+                       'id': 1,
+                       'product_milestone_id': 1,
+                       'product_version_id': 1,
+                       'release_date': None,
+                       'support_level': 'EARLYACCESS',
+                       'version': '1.0.0.GA'}],
+ 'version': '1.0'}
+```
