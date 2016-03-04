@@ -67,8 +67,8 @@ BuildRecordSet ID: ID of the BuildRecordSet to retrieve.
 List all BuildRecordSets in this PNC instance.
 
 #####Optional Parameters#####
-- Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
-- Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
+- Page size (-p / --page-size): The maximum amount of Build Record Sets that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Build Record Sets
 - Query (-q): RSQL query to filter returned results
 
 ```
@@ -90,8 +90,8 @@ List all BuildRecordSets associated with a given ProductMilestone.
 ProductMilestone ID: ID of the ProductMilestone to list all BuildRecordSets of. 
 
 #####Optional Parameters#####
-- Page size (-p / --page-size): The maximum amount of Build Configurations that will be returned per "page". Default 200.
-- Sort (-s / --sort): RSQL query to define the order of returned Build Configurations
+- Page size (-p / --page-size): The maximum amount of Build Record Sets that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Build Record Sets
 - Query (-q): RSQL query to filter returned results
 
 ```
