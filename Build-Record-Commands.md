@@ -54,7 +54,7 @@ List all Build Records.
  'username': 'demo-user'}
 ```
 
-###get-build-records###
+###get-build-record###
 Get a JSON payload describing a single Build Record.
 
 #####Required Parameters#####
