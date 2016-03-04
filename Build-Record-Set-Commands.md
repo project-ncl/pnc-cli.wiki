@@ -101,3 +101,27 @@ ProductMilestone ID: ID of the ProductMilestone to list all BuildRecordSets of.
  'id': 2,
  'performed_in_product_milestone_id': 1}
 ```
+
+
+###list-sets-containing-build-record###
+List all BuildRecordSets containing a given BuildRecord.
+
+#####Required Parameters#####
+BuildRecord ID: ID of the BuildRecord.
+
+#####Optional Parameters#####
+- Page size (-p / --page-size): The maximum amount of Build Record Sets that will be returned per "page". Default 200.
+- Sort (-s / --sort): RSQL query to define the order of returned Build Record Sets
+- Query (-q): RSQL query to filter returned results
+
+```
+[[thauser] [16:34:18] ~]$pnc list-sets-containing-build-record 1
+{'build_record_ids': [1],
+ 'distributed_in_product_milestone_id': 1,
+ 'id': 1,
+ 'performed_in_product_milestone_id': None}
+{'build_record_ids': [1],
+ 'distributed_in_product_milestone_id': None,
+ 'id': 2,
+ 'performed_in_product_milestone_id': 1}
+```
