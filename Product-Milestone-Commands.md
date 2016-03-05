@@ -113,7 +113,7 @@ List all ProductMilestones.
 List all ProductMilestones associated with a specified ProductVersion.
 
 #####Required Parameters#####
-Product Version ID: ID of the ProductVersion to list ProductMilestones for.
+- Product Version ID: ID of the ProductVersion to list ProductMilestones for.
 
 #####Optional Parameters#####
 - Page size (-p / --page-size): The maximum amount of ProductMilestones that will be returned per "page". Default 200.
