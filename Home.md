@@ -19,6 +19,7 @@ This wiki serves as a reference for all of the commands in more detail.
 - [[Products|Product Commands]]
   - [[Product Milestones|Product Milestone Commands]]
   - [[Product Releases|Product Release Commands]]
+  - [[Product Versions|Product Version Commands]]
 - [[Projects|Project Commands]]
 
 
