@@ -10,4 +10,5 @@ pnc -h
 This wiki serves as a reference for all of the commands in more detail.
 
 #Table of Contents#
+- [[Installation|Installation]]
 - [[Build Configuration|Build Configuration Commands]]
