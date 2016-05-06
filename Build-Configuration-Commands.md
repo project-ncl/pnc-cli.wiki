@@ -1,18 +1,20 @@
 Below is a list of commands pertaining to Build Configurations on PNC. In general, required parameters are positional, while optional parameters are specified using a flag. 
 
 #List of commands#
-- [[build|Build Configuration Commands#build]]
 - [[add-dependency|Build Configuration Commands#add-dependency]]
+- [[build|Build Configuration Commands#build]]
+- [[create-build-configuration|Build Configuration Commands#create-build-configuration]]
+- [[delete-build-configuration|Build Configuration Commands#delete-build-configuration]]
 - [[remove-dependency|Build Configuration Commands#remove-dependency]]
 - [[list-dependencies|Build Configuration Commands#list-dependencies]]
-- [[create-build-configuration|Build Configuration Commands#create-build-configuration]]
 - [[get-build-configuration|Build Configuration Commands#get-build-configuration]]
-- [[update-build-configuration|Build Configuration Commands#update-build-configuration]]
-- [[delete-build-configuration|Build Configuration Commands#delete-build-configuration]]
 - [[list-build-configurations|Build Configuration Commands#list-build-configurations]]
 - [[list-build-configurations-for-product|Build Configuration Commands#list-build-configurations-for-product]]
 - [[list-build-configurations-for-product-version|Build Configuration Commands#list-build-configurations-for-product-version]]
 - [[list-build-configurations-for-product|Build Configuration Commands#list-build-configurations-for-project]]
+- [[update-build-configuration|Build Configuration Commands#update-build-configuration]]
+
+
 
 ###add-dependency###
 Adds a Build Configuration as a dependency on another Build Configuration. Two distinct Build Configurations are required.
@@ -34,6 +36,72 @@ This command also requires one of the following:
 ...}
 
 ```
+###build###
+Start a build using the provided Build Configuration.
+#####Required Parameters#####
+This command requires one of the following (but not both):
+- ID: ID of the Build Configuration to build.
+- Name: Name of the Build Configuration to build.
+
+```
+{'build_config_set_record_id': None,
+ 'build_configuration_audited': {'build_script': 'mvn clean deploy -DskipTests=true',
+                                 'creation_time': None,
+                                 'description': 'Test build config for project newcastle',
+                                 'environment': {'attributes': {u'JDK': '1.7.0',
+                                                                u'OS': 'Linux'},
+                                                 'build_type': 'JAVA',
+                                                 'description': 'Basic Java and Maven Environment',
+                                                 'id': 1,
+                                                 'image_id': '12345678',
+                                                 'image_repository_url': None,
+                                                 'name': 'Demo Environment 1',
+                                                 'system_image_repository_url': None},
+                                 'environment_id': 1,
+                                 'id': 1,
+                                 'id_rev': {'field_handler': None,
+                                            'id': 1,
+                                            'rev': 1},
+                                 'last_modification_time': None,
+                                 'name': 'pnc-1.0.0.DR1',
+                                 'project': {'configuration_ids': [1],
+                                             'description': 'Example Project for Newcastle Demo',
+                                             'id': 1,
+                                             'issue_tracker_url': None,
+                                             'license_id': None,
+                                             'name': 'Project Newcastle Demo Project 1',
+                                             'project_url': 'https://github.com/project-ncl/pnc'},
+                                 'project_id': 1,
+                                 'repositories': None,
+                                 'rev': 1,
+                                 'scm_mirror_repo_url': None,
+                                 'scm_mirror_revision': None,
+                                 'scm_repo_url': 'https://github.com/project-ncl/pnc.git',
+                                 'scm_revision': '*/v0.2'},
+ 'build_configuration_id': 1,
+ 'build_configuration_name': None,
+ 'build_configuration_rev': None,
+ 'build_content_id': None,
+ 'build_environment_id': None,
+ 'end_time': None,
+ 'external_archive_id': None,
+ 'id': 3,
+ 'live_logs_uri': None,
+ 'product_milestone_id': None,
+ 'scm_repo_url': None,
+ 'scm_revision': None,
+ 'start_time': None,
+ 'status': 'NEW',
+ 'submit_time': '2016-05-06',
+ 'user': {'email': 'demo-user@pnc.com',
+          'first_name': 'Demo First Name',
+          'id': 1,
+          'last_name': 'Demo Last Name',
+          'username': 'demo-user'},
+ 'user_id': 1,
+ 'username': 'demo-user'}
+```
+
 
 ###remove-dependency###
 Removes a Build Configuration as a dependency from another Build Configuration. A Build Configuration with a dependency declared is required.
