@@ -11,4 +11,5 @@ This wiki serves as a reference for all of the commands in more detail.
 
 #Table of Contents#
 - [[Installation|Installation]]
+###Commands###
 - [[Build Configuration|Build Configuration Commands]]
