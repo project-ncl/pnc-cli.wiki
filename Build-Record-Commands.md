@@ -4,6 +4,37 @@
 - [[get-build-record|Build Record Commands#get-build-record]]
 - [[list-build-records|Build Record Commands#list-build-records]]
 
+###get-build-record###
+Get a JSON payload describing a single Build Record.
+
+#####Required Parameters#####
+ID: ID of the Build Record to retrieve.
+
+```
+[[thauser] [14:09:33] ~]$pnc get-build-record 1
+{'build_config_set_record_id': None,
+ 'build_configuration_id': 1,
+ 'build_configuration_name': 'pnc-1.0.0.DR1',
+ 'build_configuration_rev': 1,
+ 'build_content_id': None,
+ 'build_driver_id': None,
+ 'build_record_set_ids': [1, 2],
+ 'distributed_milestone_build_record_set_ids': [1],
+ 'end_time': '2016-03-04',
+ 'external_archive_id': None,
+ 'id': 1,
+ 'live_logs_uri': None,
+ 'performed_milestone_build_record_set_ids': [2],
+ 'scm_repo_url': None,
+ 'scm_revision': None,
+ 'start_time': '2016-03-04',
+ 'status': 'DONE',
+ 'submit_time': '2016-03-04',
+ 'system_image_id': None,
+ 'user_id': 1,
+ 'username': 'demo-user'}
+```
+
 ###list-build-records###
 List all Build Records.
 
@@ -48,37 +79,6 @@ List all Build Records.
  'id': 2,
  'live_logs_uri': None,
  'performed_milestone_build_record_set_ids': [],
- 'scm_repo_url': None,
- 'scm_revision': None,
- 'start_time': '2016-03-04',
- 'status': 'DONE',
- 'submit_time': '2016-03-04',
- 'system_image_id': None,
- 'user_id': 1,
- 'username': 'demo-user'}
-```
-
-###get-build-record###
-Get a JSON payload describing a single Build Record.
-
-#####Required Parameters#####
-ID: ID of the Build Record to retrieve.
-
-```
-[[thauser] [14:09:33] ~]$pnc get-build-record 1
-{'build_config_set_record_id': None,
- 'build_configuration_id': 1,
- 'build_configuration_name': 'pnc-1.0.0.DR1',
- 'build_configuration_rev': 1,
- 'build_content_id': None,
- 'build_driver_id': None,
- 'build_record_set_ids': [1, 2],
- 'distributed_milestone_build_record_set_ids': [1],
- 'end_time': '2016-03-04',
- 'external_archive_id': None,
- 'id': 1,
- 'live_logs_uri': None,
- 'performed_milestone_build_record_set_ids': [2],
  'scm_repo_url': None,
  'scm_revision': None,
  'start_time': '2016-03-04',
