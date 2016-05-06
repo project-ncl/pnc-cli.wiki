@@ -13,4 +13,6 @@ This wiki serves as a reference for all of the commands in more detail.
 - [[Installation|Installation]]
 
 ###Commands###
-- [[Build Configuration|Build Configuration Commands]]
+- [[Build Configurations|Build Configuration Commands]]
+- [[Build Records|Build Records]]
+
