@@ -1,5 +1,9 @@
 #Build Record Commands#
 
+#List of Commands#
+- [[get-build-record|Build Record Commands#get-build-record]]
+- [[list-build-records|Build Record Commands#list-build-records]]
+
 ###list-build-records###
 List all Build Records.
 
