@@ -7,5 +7,7 @@ where \<command\> is any command appearing in the list of commands from
 ``` 
 pnc -h
 ```
-This wiki serves as a reference for all of the commands in more detail than is available in pnc-cli itself. Eventually there will be links to all sections below.
+This wiki serves as a reference for all of the commands in more detail.
+
 #Table of Contents#
+- [[Build Configuration|Build Configuration Commands]]
