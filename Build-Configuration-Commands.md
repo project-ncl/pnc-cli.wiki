@@ -1,4 +1,8 @@
 Below is a list of commands pertaining to Build Configurations on PNC. In general, required parameters are positional, while optional parameters are specified using a flag. 
+
+#List of commands#
+[[add-dependency|#add-dependency]]
+
 ###add-dependency###
 Adds a Build Configuration as a dependency on another Build Configuration. Two distinct Build Configurations are required.
 
