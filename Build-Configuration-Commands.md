@@ -44,7 +44,7 @@ This command requires one of the following (but not both):
 - Name: Name of the Build Configuration to build.
 
 ```
-[[thauser] [16:11:34] pnc-cli (master)]$./pnc_cli/pnc.py build -i 1
+[[thauser] [16:13:30] ~]$pnc build -i 1
 {'build_config_set_record_id': None,
  'build_configuration_audited': {'build_script': 'mvn clean deploy -DskipTests=true',
                                  'creation_time': None,
