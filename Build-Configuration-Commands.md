@@ -1,10 +1,18 @@
 Below is a list of commands pertaining to Build Configurations on PNC. In general, required parameters are positional, while optional parameters are specified using a flag. 
 
 #List of commands#
--[[add-dependency|Build Configuration Commands#add-dependency]]
--[[add-dependency|Build Configuration Commands#add-dependency]]
--[[add-dependency|Build Configuration Commands#add-dependency]]
--[[add-dependency|Build Configuration Commands#add-dependency]]
+- [[build|Build Configuration Commands#build]]
+- [[add-dependency|Build Configuration Commands#add-dependency]]
+- [[remove-dependency|Build Configuration Commands#remove-dependency]]
+- [[list-dependencies|Build Configuration Commands#list-dependencies]]
+- [[create-build-configuration|Build Configuration Commands#create-build-configuration]]
+- [[get-build-configuration|Build Configuration Commands#get-build-configuration]]
+- [[update-build-configuration|Build Configuration Commands#update-build-configuration]]
+- [[delete-build-configuration|Build Configuration Commands#delete-build-configuration]]
+- [[list-build-configurations|Build Configuration Commands#list-build-configurations]]
+- [[list-build-configurations-for-product|Build Configuration Commands#list-build-configurations-for-product]]
+- [[list-build-configurations-for-product-version|Build Configuration Commands#list-build-configurations-for-product-version]]
+- [[list-build-configurations-for-product|Build Configuration Commands#list-build-configurations-for-project]]
 
 ###add-dependency###
 Adds a Build Configuration as a dependency on another Build Configuration. Two distinct Build Configurations are required.
