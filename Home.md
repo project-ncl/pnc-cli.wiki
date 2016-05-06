@@ -15,4 +15,8 @@ This wiki serves as a reference for all of the commands in more detail.
 ###Commands###
 - [[Build Configurations|Build Configuration Commands]]
 - [[Build Records|Build Records]]
+- [[Licenses|License Commands]]
+- [[Products|Product Commands]]
+- [[Projects|Project Commands]]
+
 
