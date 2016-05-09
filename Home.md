@@ -14,12 +14,15 @@ This wiki serves as a reference for all of the commands in more detail.
 
 ###Commands###
 - [[Build Configurations|Build Configuration Commands]]
+- [[Build Configuration Sets|Build Configuration Set Command]]
 - [[Build Records|Build Record Commands]]
+- [[Environments|Environment Commands]]
 - [[Licenses|License Commands]]
 - [[Products|Product Commands]]
   - [[Product Milestones|Product Milestone Commands]]
   - [[Product Releases|Product Release Commands]]
   - [[Product Versions|Product Version Commands]]
 - [[Projects|Project Commands]]
+- [[Running Builds|Running Build Commands]]
 
 
