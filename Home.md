@@ -14,7 +14,7 @@ This wiki serves as a reference for all of the commands in more detail.
 
 ###Commands###
 - [[Build Configurations|Build Configuration Commands]]
-- [[Build Configuration Sets|Build Configuration Set Command]]
+- [[Build Configuration Sets|Build Configuration Set Commands]]
 - [[Build Records|Build Record Commands]]
 - [[Environments|Environment Commands]]
 - [[Licenses|License Commands]]
