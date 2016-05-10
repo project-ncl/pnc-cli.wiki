@@ -28,7 +28,7 @@ This command also requires one of the following:
 - Dependency ID (-di / --dependency-id): ID of the Build Configuration that should be a dependency.
 - Dependency Name (-dn / --dependency-name): Name of the Build Configuration that should be a dependency.
 
-```
+```json
 [[thauser] [14:42:14] ~]$pnc add-dependency -i 5 -di 4
 [[thauser] [14:42:06] ~]$pnc get-build-configuration -i 5
 {...
