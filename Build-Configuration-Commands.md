@@ -12,7 +12,7 @@ Below is a list of commands pertaining to Build Configurations on PNC. In genera
 - [[list-build-configurations-for-product-version|Build Configuration Commands#list-build-configurations-for-product-version]]
 - [[list-build-configurations-for-product|Build Configuration Commands#list-build-configurations-for-project]]
 - [[list-dependencies|Build Configuration Commands#list-dependencies]]
-- [[list-revisions-of-build-configuration|Build Configuration Commands#list-revisions-of-build-configuration
+- [[list-revisions-of-build-configuration|Build Configuration Commands#list-revisions-of-build-configuration]]
 - [[remove-dependency|Build Configuration Commands#remove-dependency]]
 - [[update-build-configuration|Build Configuration Commands#update-build-configuration]]
 
