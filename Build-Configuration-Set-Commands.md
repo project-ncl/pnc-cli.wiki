@@ -197,4 +197,177 @@ This command requires one of the following (but not both):
 
 
 
-####
+###get-build-configuration-set###
+Retrieve information about a specific Build Configuration Set.
+
+#####Required Parameters#####
+This command requires one of the following (but not both):
+- ID (-i / --id): ID of the Build Configuration Set to retrieve.
+- Name (-n / --name): Name of the Build Configuration Set to retrieve.
+
+```
+[[thauser] [12:31:03] pnc-cli (master)]$pnc get-build-configuration-set -i 1
+{'build_configuration_ids': [1, 2, 3],
+ 'id': 1,
+ 'name': 'Example Build Group 1',
+ 'product_version_id': 1}
+```
+
+###list-build-configuration-sets###
+List all Build Configuration Sets in PNC.
+
+#####Optional Parameters#####
+- Page Size (-p / --page-size): Defines the amount of results to be returned. Default 200.
+- Sort (-s / --sort): RSQL Query that defines the ordering of the returned Sets
+- Query (-q): RSQL Query that defines which sets should be returned.
+
+```
+[[thauser] [12:39:38] pnc-cli (master)]$pnc list-build-configuration-sets  
+{'build_configuration_ids': [1, 2, 3],
+ 'id': 1,
+ 'name': 'Example Build Group 1',
+ 'product_version_id': 1}
+{'build_configuration_ids': [1, 4],
+ 'id': 2,
+ 'name': 'Fabric Build Group',
+ 'product_version_id': 1}
+{'build_configuration_ids': [],
+ 'id': 4,
+ 'name': 'pnc-cli-test-PU5KBKJC1T-config-build-set-exec-test',
+ 'product_version_id': None}
+{'build_configuration_ids': [],
+ 'id': 13,
+ 'name': 'pnc-cli-test-CNEHH6B741',
+ 'product_version_id': None}
+{'build_configuration_ids': [],
+ 'id': 15,
+ 'name': 'pnc-cli-test-RRQHAUCRAL-running-builds-test',
+ 'product_version_id': None}
+[[thauser] [12:39:44] pnc-cli (master)]$pnc list-build-configuration-sets -q id==2
+{'build_configuration_ids': [1, 4],
+ 'id': 2,
+ 'name': 'Fabric Build Group',
+ 'product_version_id': 1}
+```
+
+Using query:
+```
+[[thauser] [12:40:09] pnc-cli (master)]$pnc list-build-configuration-sets -q name==pnc-cli-test-PU5KBKJC1T-config-build-set-exec-test
+{'build_configuration_ids': [],
+ 'id': 4,
+ 'name': 'pnc-cli-test-PU5KBKJC1T-config-build-set-exec-test',
+ 'product_version_id': None}
+```
+
+###list-build-configurations-for-set###
+List all Build Configurations which are a member of a specific Build Configuration Set.
+
+#####Required Parameters#####
+This command requires one of the following (but not both):
+- ID (-i / --id): ID of the Build Configuration Set to retrieve.
+- Name (-n / --name): Name of the Build Configuration Set to retrieve.
+
+#####Optional Parameters#####
+- Page Size (-p / --page-size): Defines the amount of results to be returned. Default 200.
+- Sort (-s / --sort): RSQL Query that defines the ordering of the returned Configurations
+- Query (-q): RSQL Query that defines which Configurations should be returned.
+
+```
+[[thauser] [14:24:18] pnc-cli (master)]$pnc list-build-configurations-for-set -i 1
+{'archived': False,
+ 'build_script': 'mvn clean deploy -DskipTests=true',
+ 'build_status': 'NONE',
+ 'creation_time': '2016-05-11',
+ 'dependency_ids': [],
+ 'description': 'Test build config for project newcastle',
+ 'environment': {'attributes': {u'JDK': '1.7.0', u'OS': 'Linux'},
+                 'build_type': 'JAVA',
+                 'description': 'Basic Java and Maven Environment',
+                 'id': 1,
+                 'image_id': '12345678',
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1',
+                 'system_image_repository_url': None},
+ 'id': 1,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-05-11',
+ 'name': 'pnc-1.0.0.DR1',
+ 'product_version_id': 1,
+ 'project': {'configuration_ids': [1],
+             'description': 'Example Project for Newcastle Demo',
+             'id': 1,
+             'issue_tracker_url': None,
+             'license_id': None,
+             'name': 'Project Newcastle Demo Project 1',
+             'project_url': 'https://github.com/project-ncl/pnc'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/project-ncl/pnc.git',
+ 'scm_revision': '*/v0.2'}
+{'archived': False,
+ 'build_script': 'mvn clean deploy -DskipTests=true',
+ 'build_status': 'NONE',
+ 'creation_time': '2016-05-11',
+ 'dependency_ids': [],
+ 'description': 'Test config for JBoss modules build master branch.',
+ 'environment': {'attributes': {u'JDK': '1.7.0', u'OS': 'Linux'},
+                 'build_type': 'JAVA',
+                 'description': 'Basic Java and Maven Environment',
+                 'id': 1,
+                 'image_id': '12345678',
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1',
+                 'system_image_repository_url': None},
+ 'id': 2,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-05-11',
+ 'name': 'jboss-modules-1.5.0',
+ 'product_version_id': 1,
+ 'project': {'configuration_ids': [2],
+             'description': 'JBoss Modules Project',
+             'id': 2,
+             'issue_tracker_url': 'https://issues.jboss.org/browse/MODULES',
+             'license_id': None,
+             'name': 'JBoss Modules',
+             'project_url': 'https://github.com/jboss-modules/jboss-modules'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/jboss-modules/jboss-modules.git',
+ 'scm_revision': '9e7115771a791feaa5be23b1255416197f2cda38'}
+{'archived': False,
+ 'build_script': 'mvn clean deploy -DskipTests=true',
+ 'build_status': 'NONE',
+ 'creation_time': '2016-05-11',
+ 'dependency_ids': [2],
+ 'description': 'Test build for jboss java servlet api',
+ 'environment': {'attributes': {u'JDK': '1.7.0', u'OS': 'Linux'},
+                 'build_type': 'JAVA',
+                 'description': 'Basic Java and Maven Environment',
+                 'id': 1,
+                 'image_id': '12345678',
+                 'image_repository_url': None,
+                 'name': 'Demo Environment 1',
+                 'system_image_repository_url': None},
+ 'id': 3,
+ 'internal_scm': None,
+ 'internal_scm_revison': None,
+ 'last_modification_time': '2016-05-11',
+ 'name': 'jboss-servlet-spec-api-1.0.1',
+ 'product_version_id': 2,
+ 'project': {'configuration_ids': [3],
+             'description': 'JavaEE Servlet Spec API',
+             'id': 3,
+             'issue_tracker_url': 'https://issues.jboss.org/browse/JBEE',
+             'license_id': None,
+             'name': 'JBoss JavaEE Servlet Spec API',
+             'project_url': 'https://github.com/jboss/jboss-servlet-api_spec'},
+ 'repositories': None,
+ 'scm_mirror_repo_url': None,
+ 'scm_mirror_revision': None,
+ 'scm_repo_url': 'https://github.com/jboss/jboss-servlet-api_spec.git',
+ 'scm_revision': None}
+```
