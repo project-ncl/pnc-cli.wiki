@@ -371,3 +371,71 @@ This command requires one of the following (but not both):
  'scm_repo_url': 'https://github.com/jboss/jboss-servlet-api_spec.git',
  'scm_revision': None}
 ```
+
+###list-build-records-for-set###
+List all Build Records for a specified Build Configuration Set.
+
+#####Required Parameters#####
+This command requires one of the following (but not both):
+- ID (-i / --id): ID of the Build Configuration Set to retrieve Build Records for.
+- Name (-n / --name): Name of the Build Configuration Set to retrieve Build Records for.
+
+#####Optional Parameters#####
+- Page Size (-p / --page-size): Defines the amount of results to be returned. Default 200.
+- Sort (-s / --sort): RSQL Query that defines the ordering of the returned Configurations
+- Query (-q): RSQL Query that defines which Configurations should be returned.
+
+```
+TODO
+```
+
+###remove-build-configuration-from-set###
+Remove a Build Configuration from membership of the specified Build Configuration Set.
+
+#####Required Parameters#####
+This command requires one of the following (but not both):
+- Set ID (-sid / --set-id): ID of the Build Configuration Set to remove the Build Configuration from.
+- Name (-sn / --set-name): Name of the Build Configuration Set to remove the Build Configuration from.
+
+This command also requires one of the following (but not both):
+- Config ID (-cid / --config-id): ID of the Build Configuration to remove.
+- Config name (-cn / --config-name): Name of the Build Configuration to remove.
+
+```
+[[thauser] [14:35:29] pnc-cli (master)]$pnc get-build-configuration-set -i 1
+{'build_configuration_ids': [1, 2, 3],
+ 'id': 1,
+ 'name': 'Example Build Group 1',
+ 'product_version_id': 1}
+[[thauser] [14:37:06] pnc-cli (master)]$pnc remove-build-configuration-from-set -sid 1 -cid 1
+[[thauser] [14:37:18] pnc-cli (master)]$pnc get-build-configuration-set -i 1
+{'build_configuration_ids': [2, 3],
+ 'id': 1,
+ 'name': 'Example Build Group 1',
+ 'product_version_id': 1}
+```
+
+###update-build-configuration-set###
+Update an existing Build Configuration Set with new information.
+
+#####Required Parameters#####
+- ID (-i / --id): ID of the Build Configuration Set to update.
+
+#####Optional Parameters#####
+- Name (-n /--name): Update Name for the Build Configuration Set.
+- Product Version ID (-pvi, --product-version-id): Updated Product Version ID to associate this Build Configuration Set with.
+- Build Configuration IDs (-bcs / --build-configuration-ids): Space separated list of Build Configuration IDs that should be the only members of this Set.
+
+```
+[[thauser] [15:15:22] pnc-cli (master)]$pnc create-build-configuration-set "testerino" -pvi 1 -bcs 1 2 3 
+{'build_configuration_ids': [1, 2, 3],
+ 'id': 5,
+ 'name': 'testerino',
+ 'product_version_id': 1}
+[[thauser] [15:15:35] pnc-cli (master)]$pnc update-build-configuration-set 5 -bcs 5
+[[thauser] [15:15:37] pnc-cli (master)]$pnc get-build-configuration-set -i 5
+{'build_configuration_ids': [5],
+ 'id': 5,
+ 'name': 'testerino',
+ 'product_version_id': 1}
+```
