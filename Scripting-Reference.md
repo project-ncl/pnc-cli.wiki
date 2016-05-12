@@ -237,7 +237,7 @@ Remove an existing [[BuildConfiguration|Entities Reference#BuildConfiguration]] 
 
 Call with one of either id or name. If both are provided, id will be used.
 
-Returns: Exception upon failure. ```python None``` upon success.
+Returns: Exception upon failure. ```None``` upon success.
 
 ```python
 buildconfigurations.delete_build_configuration(id, name)
