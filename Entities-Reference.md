@@ -32,19 +32,6 @@ A BuildConfiguration contains all of the information required to build a specifi
 - build_status: Enum. Status of last build attempt.
 - dependency_config_ids: List[Int]. List of other BuildConfigurations which are dependencies of this Configuration.
 
-#####Usage example#####
-Print all BuildConfigurations IDs:
-```python
->>> from pnc_cli import buildconfigurations
->>> for x in buildconfigurations.list_build_configurations(): print x.id
-... 
-1
-2
-3
-4
-5
-```
-
 ###BuildConfigurationSet###
 
 ###BuildEnvironment###
