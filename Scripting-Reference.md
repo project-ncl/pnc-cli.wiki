@@ -14,5 +14,5 @@ This page contains a description of all pnc-cli modules that can be imported and
 - [[runningbuilds|Scripting Reference#runningbuilds]]
 
 ###buildconfigurations###
-Module containing all functionality that is detailed in the [[Build Configuration Commands#Build Configuration Commands]] page.
+Module containing all functionality that is detailed in the [[Build Configuration Commands]] page.
 #####Functions#####
