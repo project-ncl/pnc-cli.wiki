@@ -231,3 +231,26 @@ buildconfigurations.create_build_configuration(name, project, environment, scm_r
  'scm_repo_url': 'http://someurl.com',
  'scm_revision': 'somerevision'}
 ```
+
+####delete_build_configuration####
+Remove an existing [[BuildConfiguration|Entities Reference#BuildConfiguration]] from PNC.
+
+Call with one of either id or name. If both are provided, id will be used.
+
+Returns: Exception upon failure. ```python None``` upon success.
+
+```python
+buildconfigurations.delete_build_configuration(id, name)
+```
+
+#####Example#####
+```python
+>>> buildconfigurations.delete_build_configuration(id=35)
+>>> buildconfigurations.get_build_configuration(id=35)
+(404)
+Reason: Not Found
+HTTP response headers: HTTPHeaderDict({'Transfer-Encoding': 'chunked', 'Date': 'Thu, 12 May 2016 15:57:40 GMT', 'Content-Type': 'application/json', 'Server': 'Apache-Coyote/1.1'})
+HTTP response body: {"content":null}
+
+2016-05-12 11:57:40,798 ERROR No BuildConfiguration with ID 35 exists.
+```
