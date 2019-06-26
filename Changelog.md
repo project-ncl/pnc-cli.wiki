@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 - [NCL-4324] PNC-CLI config should not need password key to be filled for serviceaccount
 - Fix pnc get-revision-of-build-configuration failing due to not working unwrap of the REST response
-- [NCL-4903] add build type support
+- [NCL-4903] Added support for specifying build type (MVN, GRADLE)
 
 ## [1.6.0] - 2019-05-17
 ### Added
